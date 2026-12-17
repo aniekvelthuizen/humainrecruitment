@@ -113,6 +113,9 @@ Must be replaced before go-live (plan, conflict 4).
 
 Team, Group Team (`floyd`, `head-of-delivery`, `lead-recruiter-controls`, `head-of-platform`): no watermark visible on the photos, but they are Figma placeholders and need real portraits.
 
+## 2026-12-17 — Getty placeholders replaced (Aniek Velthuizen, via Claude)
+Cases (all 3) and Team Discipline `project-controls-manager`, `cost-engineer-controller`, `reporting-dashboard-specialist` (plus Project Director) now use AI-generated AVIFs; Experts Willem Jan too. Still watermarked: `planning-scheduling-engineer` and `risk-performance-manager`. Details and asset ids: `decisions/images.md`, "Third round and on the site".
+
 ## 2026-11-05 — Images
 Seen: Webflow copies an image into its own CMS file store when an item is saved. The item's `fileId` and URL differ from the asset's (`…/6ae719db261aa6a726507c70/…`), and the upload stays in Assets unused. The 11 assets `case-sample-*`, `discipline-*`, `team-*` can be deleted without touching the items.
 Choice (Aniek Velthuizen, via Claude): team PNGs had no transparent pixels (alpha 255 throughout), so they are JPEG quality 80 at 630 wide (63–85 KB). The other photos are the Figma originals (509 × 339, 25–49 KB): smaller than 2× display width, so not converted or enlarged, and they will look soft at card size.

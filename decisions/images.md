@@ -49,3 +49,41 @@ The Values Grid sits only on Example Components; no page frame uses it (`compone
 
 ## Not made with AI
 Team photos (real photos) and review/testimonial photos (a real person, or none). See the brief.
+
+## 2026-12-17 — Third round and on the site (owner, done by Aniek)
+16 case-sample-3 **v2** (business suit). Owner: "zet maar in de site", as **AVIF**. Total for the job: 60 images at 4K, **$18.00** (fal list price).
+
+**AVIF: encode with `avifenc`, never with `sips`.** `sips … -s format avif` writes a tiled `grid` image with an `irot` box. Chromium (Chrome, Edge, the browser pane) reads its size but paints nothing: 15 of 16 images were blank on staging after the first upload. Re-encoded from the chosen files with libavif (`sips -Z <long side>` to PNG, then `avifenc -q 65 -s 6 -y 420`), tested by drawing each file to a canvas in Chromium, then uploaded again. Local copies: `generated/web/` (not in git). Sizes: hero cut-out 1007×1250 with alpha; photo-expert 1006×1500; stage slider 979×1460; split, CTA and careers 2000×1341; disciplines and cases 1200×805. 32–116 KB each.
+
+**Assets in use** (alt text set on each asset; components with Image Alt "inherit" take it):
+
+| Image | Asset |
+|---|---|
+| photo-hero-expert (v1 cut-out) | `6b2438b6ebbf3a73ad86da0e` |
+| photo-expert (v1) | `6b24368e8a35a8101d17235a` (first upload; this one rendered) |
+| stage-slider-photo (v1 on gradient) | `6b2438b8a4ed5645b254d820` |
+| split-content-candidates (v1) | `6b2438b611cf6d91968d344e` |
+| split-content-practitioners (v2) | `6b2438b7f474e83a71c23428` |
+| split-content-how-it-works-recruiter (v2) | `6b2438b7697d217b02809431` |
+| split-content-about-boardroom (v2) | `6b2438b6ebbf3a73ad86da1c` |
+| split-controls-dashboard-meeting (v1) | `6b2438b84c1a71bf69b9c37e` |
+| cta-split-colleagues (v1) | `6b2438b62453a666b89f17be` |
+| careers-team (v2) | `6b2438b5c320cc5d315008d3` |
+| discipline-cost-engineer (v1) | `6b2438b6d3064e3f62d2c98d` |
+| discipline-project-controls-manager (v2) | `6b2438b630b1734de041cbbd` |
+| discipline-reporting-dashboard (v2) | `6b2438b6ebbf3a73ad86da00` |
+| case-sample-1 (v2) | `6b2438b6697d217b028093d3` |
+| case-sample-2 (v1) | `6b2438b620f130c7ad153e45` |
+| case-sample-3 (v2) | `6b2438b62453a666b89f17b0` |
+
+**Where they are set**
+- CMS Experts, Willem Jan: Photo = photo-expert, Hero Photo = hero cut-out. The item now shows a woman in the hero and a man on the card (both were the same man before); the name is a Figma placeholder, left as is.
+- CMS Cases: the three items. CMS Team: Project Controls Manager, Cost Engineer, Reporting, and Project Director (uses case-sample-3).
+- Split Content Image + Image Alt: Home (candidates, practitioners), Consulting Services (practitioners), Project Controls (dashboard-meeting, candidates), How It Works (recruiter), About (boardroom), Careers (careers-team).
+- Visual Image in the stage slider on Project Delivery Experts (+ alt text, which described the old woman).
+- CTA Split: the component **default** Image is the new CTA; no instance overrides it. About and How It Works had an overridden alt for the old photo; now the new alt.
+- Card Expert Photo on Hire an Expert and Example Components (2×).
+
+Staging crawl (25 pages): no old asset id left. **Old assets kept**: the 16 Getty-based ones and the 15 blank `sips` AVIFs (`6b24368…`, same file names as the good ones) are still in the asset panel, unused. Delete only with the owner's OK.
+
+Still Getty, not part of this job: discipline Risk & Performance, Planning/Scheduling (photo-profile) and the team portraits.

@@ -18,3 +18,5 @@ generated/log.csv
 generated/preview/
 generated/oud/
 generated/overzicht.html
+generated/*.jpg
+generated/web/
