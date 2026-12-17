@@ -11,3 +11,7 @@ references/audit/**/*.png
 # Figma exports for the rest-of-site build: pictures and originals stay local, the text specs are committed
 references/figma/rest-of-site/**/*.png
 references/figma/rest-of-site/assets/
+
+# fal.ai output (4K PNGs, too large for git)
+generated/*.png
+generated/log.csv
