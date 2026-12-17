@@ -7,7 +7,7 @@ Gebruik:  FAL_KEY=... python3 generated/genereer.py 1 3 10
 Opties:   --varianten 2   --resolutie 4K   --opnieuw (overschrijf bestaande)
 Logt elke aanroep in generated/log.csv (voor de kostenteller).
 """
-import argparse, csv, datetime, json, os, sys, time, urllib.request
+import argparse, csv, datetime, json, os, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
 MODEL = "fal-ai/nano-banana-pro"
@@ -53,9 +53,14 @@ def genereer(prompt, verhouding, resolutie, key):
         "resolution": resolutie, "output_format": "png",
     }).encode()
     req = urllib.request.Request(URL, data=body, method="POST", headers={
-        "Authorization": f"Key {key}", "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=600) as r:
-        return json.load(r)
+        "Authorization": f"Key {key}", "Content-Type": "application/json",
+        "Accept": "application/json", "User-Agent": "humain-images/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=600) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode(errors="replace")[:500]
+        raise RuntimeError(f"HTTP {e.code}: {detail}") from None
 
 
 def main():
@@ -66,8 +71,13 @@ def main():
     ap.add_argument("--opnieuw", action="store_true")
     a = ap.parse_args()
     key = os.environ.get("FAL_KEY")
+    env = MAP.parent / ".env"  # projectmap, staat in .gitignore
+    if not key and env.exists():
+        for regel in env.read_text().splitlines():
+            if regel.strip().startswith("FAL_KEY="):
+                key = regel.split("=", 1)[1].strip().strip("'\"")
     if not key:
-        sys.exit("FAL_KEY ontbreekt in de omgeving.")
+        sys.exit("FAL_KEY ontbreekt: zet hem in .env in de projectmap.")
     log = MAP / "log.csv"
     nieuw = not log.exists()
     with log.open("a", newline="") as f:
@@ -91,6 +101,8 @@ def main():
                 except Exception as e:  # noqa: BLE001
                     w.writerow([t, nr, doel.name, verh, a.resolutie, "", "", "", f"fout: {e}"])
                     print(f"FOUT {doel.name}: {e}")
+                    if "HTTP 401" in str(e) or "HTTP 403" in str(e):
+                        sys.exit("Gestopt: fal weigert de sleutel of het account, zie de melding hierboven.")
                 f.flush()
                 time.sleep(1)
 
