@@ -87,3 +87,41 @@ Team photos (real photos) and review/testimonial photos (a real person, or none)
 Staging crawl (25 pages): no old asset id left. **Old assets kept**: the 16 Getty-based ones and the 15 blank `sips` AVIFs (`6b24368…`, same file names as the good ones) are still in the asset panel, unused. Delete only with the owner's OK.
 
 Still Getty, not part of this job: discipline Risk & Performance, Planning/Scheduling (photo-profile) and the team portraits.
+
+## Fourth round: hero slider, disciplines, team, spotlight (2026-12-17)
+
+Aniek Velthuizen, via Claude. Same rules as before: text-to-image only (Nano Banana Pro on fal.ai, scenes 18–29 in `generated/genereer.py`), AVIF via `avifenc -q 65 -s 6 -y 420`.
+
+**Cleanup first (owner's OK).** The 31 unused assets were deleted (soft delete): the 16 Getty-based originals and the 15 blank `sips` AVIFs. Nine role/sector pages built after the earlier dump (Energy, Data Centres, Oil & Gas, Document Control, Planner/Scheduler, Project Controls Manager, Change Manager, Cost Controller, Project Director) still pointed at the old split images; their Split Content Image props now use `6b2438b84c1a71bf69b9c37e` (dashboard meeting) and `6b2438b611cf6d91968d344e` (candidates).
+
+**Cut-out edge.** `uitknippen.swift` has a `strak` option: a steeper alpha ramp in the edge band, so a soft, slightly out-of-focus photo edge still gives a crisp silhouette. Use it for every hero/spotlight cut-out. Prompts for cut-outs now ask for deep focus (f/8) and for the shoulders and arms to stay inside the frame: an arm cut off by the frame edge leaves a hard vertical line once cut out (first scene 29).
+
+**Hero slider: five experts, one person per item.** The hero shows the cut-out (`hero-photo`), the card shows a head-and-shoulders 4:5 crop of the same studio photo (`photo`, 600×750). Rule: never mix people between the two fields.
+
+| CMS item | Hero | Card |
+|---|---|---|
+| Emery Dokidis (order 1) | photo-hero-expert `6b2438b6ebbf3a73ad86da0e` | card-expert-1 `6b2444b5cc1b3e875d8f770b` |
+| Willem Jan Velthuizen (2) | photo-hero-expert-2 `6b2444b451b027a9de6349e2` | card-expert-2 `6b2444b5d6b4ca5e70482954` |
+| Chance Dorwart (3) | photo-hero-expert-4 `6b2444b5a21e4a952b4683cf` | card-expert-4 `6b2444b560d8a5deba4f3f99` |
+| Mei Lin Tan (4, new) | photo-hero-expert-3 `6b2444b55d070bf049e6cb8b` | card-expert-3 `6b2444b560d8a5deba4f3f7b` |
+| Claire Hartman (5, new) | photo-hero-expert-5 `6b2444b5500e6d914830c334` | card-expert-5 `6b2444b52406840b8ae51adc` |
+
+The two new names are placeholders like the existing ones (same bullets, quote and Google logo). Card Expert instances on Hire an Expert and Hire Project Delivery Experts use the matching card crops. Scene 19 was rewritten once because the first woman looked too much like the Getty spotlight woman.
+
+**Other assets**
+
+| Use | Asset |
+|---|---|
+| Discipline Planning / Scheduling (no planning board; meeting-table conversation, no laptop to avoid an Apple logo) | `6b2444b5a21e4a952b4683f2` |
+| Discipline Risk & Performance | `6b2444b5ee71b13a21c033f2` |
+| Team Floyd | `6b2444b55d070bf049e6ccd3` |
+| Team Head of Delivery | `6b2444b56acd68434dda2ab9` |
+| Team Lead Recruiter Controls | `6b2444b6c965b51c8037a568` |
+| Team Head of Platform | `6b2444b6c4daa5f1162b8beb` |
+| Spotlight reviews (man, cut-out), Spotlight Grid Image on Home, Clients, Hire an Expert, Hire Project Delivery Experts | `6b2444b6eacd1e14ae925cc0` |
+
+**Team portraits are placeholders** until the team supplies real photos. Floyd is a named founder: replace his portrait with a real photo before go-live.
+
+**Cost.** All rounds together: 94 images, $28.20 (`generated/log.csv`, gitignored).
+
+**Open:** Spotlight expertise on Home (scene 29, replaces the curly-haired woman) waits for the owner's pick. Old Getty assets now unused (emery, chance, spotlight man, team, discipline) stay in the panel until the owner says to delete them.

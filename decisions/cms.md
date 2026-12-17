@@ -10,7 +10,7 @@ Collections on Humain (`6ae35364a38b2d71cab8c607`). Field list per collection: `
 | FAQ | `6aec7e08d367294edf22387c` | `faq` | `6aec7e08d367294edf2238c5` |
 | Team | `6aec7e093f98170046290894` | `team` | `6aec7e093f981700462908c0` |
 | Client Logos | `6af611306da4efb79ce4a646` | `client-logos` | — |
-| Experts (untouched) | `6ae719db261aa6a726507c82` | `experts` | `6ae719db261aa6a726507c88` |
+| Experts | `6ae719db261aa6a726507c82` | `experts` | `6ae719db261aa6a726507c88` |
 
 ## Field slugs
 
@@ -114,7 +114,7 @@ Must be replaced before go-live (plan, conflict 4).
 Team, Group Team (`floyd`, `head-of-delivery`, `lead-recruiter-controls`, `head-of-platform`): no watermark visible on the photos, but they are Figma placeholders and need real portraits.
 
 ## 2026-12-17 — Getty placeholders replaced (Aniek Velthuizen, via Claude)
-Cases (all 3) and Team Discipline `project-controls-manager`, `cost-engineer-controller`, `reporting-dashboard-specialist` (plus Project Director) now use AI-generated AVIFs; Experts Willem Jan too. Still watermarked: `planning-scheduling-engineer` and `risk-performance-manager`. Details and asset ids: `decisions/images.md`, "Third round and on the site".
+Cases (all 3) and Team Discipline `project-controls-manager`, `cost-engineer-controller`, `reporting-dashboard-specialist` (plus Project Director) now use AI-generated AVIFs; Experts Willem Jan too. All Team photos (disciplines and group team) are AI-generated since round 4; Experts has 5 items (2 new placeholder names). See `decisions/images.md`, "Fourth round". Details and asset ids: `decisions/images.md`, "Third round and on the site".
 
 ## 2026-11-05 — Images
 Seen: Webflow copies an image into its own CMS file store when an item is saved. The item's `fileId` and URL differ from the asset's (`…/6ae719db261aa6a726507c70/…`), and the upload stays in Assets unused. The 11 assets `case-sample-*`, `discipline-*`, `team-*` can be deleted without touching the items.

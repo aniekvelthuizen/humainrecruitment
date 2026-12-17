@@ -5,13 +5,15 @@
 //  3. In de rand daartussen wordt de dekking per pixel bepaald uit de kleur: hoe dicht ligt de pixel bij
 //     de muurkleur B, gemeten langs de lijn naar de plaatselijke voorgrondkleur F (uitgesmeerd uit de kern).
 //  4. De kleur wordt ontmengd: (I - (1-a)·B) / a, zodat er geen lichte zoom op een donkere achtergrond blijft.
-// Gebruik: swift -O generated/uitknippen.swift invoer.png uitvoer.png
+// Gebruik: swift -O generated/uitknippen.swift invoer.png uitvoer.png [strak]
+//   strak: steilere dekking in de rand (scherpere silhouet bij een zachte, onscherpe rand in de foto).
 import AppKit
 import CoreImage
 import Vision
 
 let args = CommandLine.arguments
 guard args.count >= 3 else { print("gebruik: uitknippen.swift invoer.png uitvoer.png"); exit(1) }
+let strak = args.count > 3 && args[3] == "strak"
 let inURL = URL(fileURLWithPath: args[1]), outURL = URL(fileURLWithPath: args[2])
 guard let input = CIImage(contentsOf: inURL) else { print("kan \(args[1]) niet lezen"); exit(1) }
 let ext = input.extent
@@ -72,6 +74,7 @@ do {
                 a = max(0, min(1, (a - 0.08) / 0.84))   // kleine marge: ruis van de muur weg, volle dekking eerder
             }
             a = max(a, cIn) * oIn
+            if strak { a = max(0, min(1, (a - 0.3) / 0.45)) }
         }
         if a < 0.004 { continue }
         let s = max(a, 0.2)
