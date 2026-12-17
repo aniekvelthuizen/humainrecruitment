@@ -14,6 +14,15 @@ Brief: `~/Downloads/HumAIn-beelden-startprompt.md`. The current images are AI co
 - `photo-expert` **2:3** (683 × 1024)
 - `stage-slider-photo` **2:3** (644 × 976)
 
+## 2026-12-17 — Hero is a cut-out (owner)
+The hero shows a cut-out person on the site's blue gradient, as the current Webflow asset. So image 1 is generated on a plain seamless soft-white studio backdrop (no people, furniture or plants behind her), framed waist-up with her body running off the bottom edge, then cut out locally with Apple Vision (`generated/uitknippen.swift`, nothing uploaded, no cost) to `photo-hero-expert_vN_uitgeknipt.png`. The first try with "lots of negative space" left her small and floating mid-frame; that phrase was dropped from scene 1. The bottom fade on the live hero is assumed to be site CSS, not the image: check before upload.
+
+## 2026-12-17 — Scene 10 tightened
+Both first careers-team variants put a fake readable title on the printed schedule (and one a studio umbrella). Scene 10 now asks for a schedule of coloured bars and grid lines only, no title, words or letters. The style prompt is unchanged.
+
+## 2026-12-17 — Review page
+`generated/overzicht.html`: all variants side by side with a checkbox each and a "copy my choice" button; the hero is shown cut out on the blue gradient. `generated/maak_overzicht.py` embeds the previews so it is one shareable file (not in git, ~4 MB). Locally: the `beelden-overzicht` entry in `.claude/launch.json` serves `generated/` on port 8765.
+
 ## 2026-12-17 — `values-grid-meeting` not generated
 The Values Grid sits only on Example Components; no page frame uses it (`components/values-grid.md`). Per the brief, image 17 is skipped unless the section comes back.
 
