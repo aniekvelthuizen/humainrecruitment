@@ -20,8 +20,16 @@ The hero shows a cut-out person on the site's blue gradient, as the current Webf
 ## 2026-12-17 — Stage slider is a cut-out portrait too (owner)
 The current `stage-slider-photo` is a cut-out portrait with the gradient baked into the JPG (purple top, blue, soft pink bottom). The brief's window scene did not match, so scene 3 is now a head-and-shoulders studio portrait of the same man, cut out and put on that gradient with `generated/op_verloop.swift` (11 stops sampled from the current asset every 10 %). The file to upload is `stage-slider-photo_vN_verloop.jpg`. Window versions kept in `generated/oud/`.
 
+## 2026-12-17 — Test round picked (owner)
+- `photo-hero-expert`: **v1** → upload `photo-hero-expert_v1_uitgeknipt.png`
+- `stage-slider-photo`: **v1** → upload `stage-slider-photo_v1_verloop.jpg` (owner saw a light line in the hair; fixed, see below)
+- `careers-team`: **v2**
+
+## 2026-12-17 — Better cut-out edge
+Vision's mask is coarse at the hair, so part of the light studio wall stayed inside it: a light line on a dark gradient. `generated/uitknippen.swift` now keeps Vision only for a sure core and a sure outside, and in the band between sets the opacity per pixel from its colour (how close to the wall colour, along the line to the local foreground colour), then removes the wall colour from the edge pixels. Checked on dark hair (stage slider) and light blonde hair on a light wall (hero). Run it with `swift -O` (about 10 s per 4K image).
+
 ## 2026-12-17 — Scene 10 tightened
-Both first careers-team variants put a fake readable title on the printed schedule (and one a studio umbrella). Scene 10 now asks for a schedule of coloured bars and grid lines only, no title, words or letters. The style prompt is unchanged.
+Both first careers-team variants put a fake readable title on the printed schedule (and one a studio umbrella). Scene 10 now asks for a schedule of coloured bars and grid lines only, no title, words or letters. The style prompt is unchanged. The same rule (paper, drawings, whiteboards and screens show only shapes, lines and coloured bars, no title, words, letters or numbers) was added to scenes 5, 7, 8, 11 and 13 before the main run.
 
 ## 2026-12-17 — Review page
 `generated/overzicht.html`: all variants side by side with a checkbox each and a "copy my choice" button; the hero is shown cut out on the blue gradient. `generated/maak_overzicht.py` embeds the previews so it is one shareable file (not in git, ~4 MB). Locally: the `beelden-overzicht` entry in `.claude/launch.json` serves `generated/` on port 8765.
