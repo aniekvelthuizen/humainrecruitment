@@ -41,6 +41,9 @@ Both first careers-team variants put a fake readable title on the printed schedu
 2 photo-expert **v2** · 4 candidates **v1** · 5 practitioners **v2** · 7 boardroom **v2** · 8 dashboard-meeting **v1** · 9 cta-colleagues **v1** · 15 case-sample-2 **v1**.
 Redo 6, 11, 12, 13, 14 and 16: too many look alike, with many people in the background. They should be closer to the *type* of the current image (one or two people, tighter crop, few or no people behind), while people, clothing, pose and setting stay clearly different from the Getty originals. Scene 6 becomes a man alone with a notebook (owner).
 
+## 2026-12-17 — Second-round picks (owner)
+2 photo-expert changed to **v1** · 6 recruiter **v2** · 11 cost-engineer **v1** · 12 project-controls-manager **v2** · 13 reporting **v2** · 14 case-sample-1 **v2**. 16 case-sample-3 redone: she must wear business attire (suit), not overalls.
+
 ## 2026-12-17 — `values-grid-meeting` not generated
 The Values Grid sits only on Example Components; no page frame uses it (`components/values-grid.md`). Per the brief, image 17 is skipped unless the section comes back.
 
