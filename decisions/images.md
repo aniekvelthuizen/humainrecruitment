@@ -124,4 +124,10 @@ The two new names are placeholders like the existing ones (same bullets, quote a
 
 **Cost.** All rounds together: 94 images, $28.20 (`generated/log.csv`, gitignored).
 
-**Open:** Spotlight expertise on Home (scene 29, replaces the curly-haired woman) waits for the owner's pick. Old Getty assets now unused (emery, chance, spotlight man, team, discipline) stay in the panel until the owner says to delete them.
+**Spotlight expertise on Home** (scene 29 v1, cut-out, arms inside the frame): `6b2445dce535af71162054cc`. Also the Spotlight Grid component **default** Image now (was the Getty Lisette).
+
+**All Getty-based assets deleted (owner's request, 2026-12-17)** so none can be used by accident: photo-chance, photo-emery, photo-expert, photo-profile, split-content-candidates, split-controls-dashboard-meeting, spotlight-expertise-lisette, testimonials-reviews-man, values-grid-meeting (was discipline Risk), and the four team portraits. Before deleting, every reference was moved:
+- Component defaults: Spotlight Grid Image → `6b2445dce535af71162054cc`; Card Expert Photo → card-expert-2 `6b2444b5d6b4ca5e70482954`; Values Grid Image → dashboard meeting `6b2438b84c1a71bf69b9c37e`.
+- Example Components, Card Profile: Project Controls Manager → `6b2438b630b1734de041cbbd`, Floyd → team-floyd, case card → case-sample-1 `6b2438b6697d217b028093d3`.
+
+Staging crawl after publish (34 pages incl. Example Components and Styleguide): no old photo left. Kept on purpose: review avatars (real reviewers, not ours to replace), map, bars and score-ring graphics, webclips.
