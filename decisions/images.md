@@ -34,6 +34,9 @@ Both first careers-team variants put a fake readable title on the printed schedu
 ## 2026-12-17 — Review page
 `generated/overzicht.html`: all variants side by side with a checkbox each and a "copy my choice" button; the hero is shown cut out on the blue gradient. `generated/maak_overzicht.py` embeds the previews so it is one shareable file (not in git, ~4 MB). Locally: the `beelden-overzicht` entry in `.claude/launch.json` serves `generated/` on port 8765.
 
+## 2026-12-17 — Main run (images 2, 4–16) and check
+26 generated, 22 passed first time. Redone: practitioners v2 (Apple logo on the laptop, twice; scene 5 now asks for a plain grey laptop with a blank lid), how-it-works-recruiter v2 (odd foreground laptop and person), cost-engineer v2 (spreadsheet UI with titles on screen), reporting-dashboard v2 (dashboard on someone else's screen). Every visible laptop lid was checked for logos. Total for the whole job: 46 images at 4K, $13.80 (fal list price). Rejected images are in `generated/oud/`.
+
 ## 2026-12-17 — `values-grid-meeting` not generated
 The Values Grid sits only on Example Components; no page frame uses it (`components/values-grid.md`). Per the brief, image 17 is skipped unless the section comes back.
 
