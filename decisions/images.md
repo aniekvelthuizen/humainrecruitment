@@ -17,6 +17,9 @@ Brief: `~/Downloads/HumAIn-beelden-startprompt.md`. The current images are AI co
 ## 2026-12-17 — Hero is a cut-out (owner)
 The hero shows a cut-out person on the site's blue gradient, as the current Webflow asset. So image 1 is generated on a plain seamless soft-white studio backdrop (no people, furniture or plants behind her), framed waist-up with her body running off the bottom edge, then cut out locally with Apple Vision (`generated/uitknippen.swift`, nothing uploaded, no cost) to `photo-hero-expert_vN_uitgeknipt.png`. The first try with "lots of negative space" left her small and floating mid-frame; that phrase was dropped from scene 1. The bottom fade on the live hero is assumed to be site CSS, not the image: check before upload.
 
+## 2026-12-17 — Stage slider is a cut-out portrait too (owner)
+The current `stage-slider-photo` is a cut-out portrait with the gradient baked into the JPG (purple top, blue, soft pink bottom). The brief's window scene did not match, so scene 3 is now a head-and-shoulders studio portrait of the same man, cut out and put on that gradient with `generated/op_verloop.swift` (11 stops sampled from the current asset every 10 %). The file to upload is `stage-slider-photo_vN_verloop.jpg`. Window versions kept in `generated/oud/`.
+
 ## 2026-12-17 — Scene 10 tightened
 Both first careers-team variants put a fake readable title on the printed schedule (and one a studio umbrella). Scene 10 now asks for a schedule of coloured bars and grid lines only, no title, words or letters. The style prompt is unchanged.
 
