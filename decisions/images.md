@@ -37,6 +37,10 @@ Both first careers-team variants put a fake readable title on the printed schedu
 ## 2026-12-17 — Main run (images 2, 4–16) and check
 26 generated, 22 passed first time. Redone: practitioners v2 (Apple logo on the laptop, twice; scene 5 now asks for a plain grey laptop with a blank lid), how-it-works-recruiter v2 (odd foreground laptop and person), cost-engineer v2 (spreadsheet UI with titles on screen), reporting-dashboard v2 (dashboard on someone else's screen). Every visible laptop lid was checked for logos. Total for the whole job: 46 images at 4K, $13.80 (fal list price). Rejected images are in `generated/oud/`.
 
+## 2026-12-17 — Main run picked (owner)
+2 photo-expert **v2** · 4 candidates **v1** · 5 practitioners **v2** · 7 boardroom **v2** · 8 dashboard-meeting **v1** · 9 cta-colleagues **v1** · 15 case-sample-2 **v1**.
+Redo 6, 11, 12, 13, 14 and 16: too many look alike, with many people in the background. They should be closer to the *type* of the current image (one or two people, tighter crop, few or no people behind), while people, clothing, pose and setting stay clearly different from the Getty originals. Scene 6 becomes a man alone with a notebook (owner).
+
 ## 2026-12-17 — `values-grid-meeting` not generated
 The Values Grid sits only on Example Components; no page frame uses it (`components/values-grid.md`). Per the brief, image 17 is skipped unless the section comes back.
 
