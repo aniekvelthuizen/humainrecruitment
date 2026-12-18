@@ -69,3 +69,6 @@ Target of the hero's "Apply for this role" (Page Header, see `page-header.md`). 
 
 ## 2026-11-12 — Form messages are props (owner; Aniek Velthuizen, via Claude)
 **Messages** › Success Message, Error Message: a bound `div` in the `w-form-done` / `w-form-fail` blocks of the apply form. Defaults = the old texts; verified on /opportunities/project-controls-manager. Field labels and the upload texts stay in the definition, as in Form Section.
+
+## 2026-12-18 — Hidden field Bullhorn ID (Aniek Velthuizen, via Claude)
+Second hidden input (`c9534f8f-abb0-22ff-a909-6385fa873933`) after Job Title: `name` and `data-name` = Bullhorn ID, `value` bound to the new string prop **Bullhorn ID** (Apply, `b6b80918-7a2f-f56e-f47d-d69af3c15a4d`), bound on the template to the CMS field Bullhorn ID. Links an application to its vacancy, see `decisions/automations.md`. Published to staging, `value="6"` seen on /opportunities/test-head-of-pmo-6.
